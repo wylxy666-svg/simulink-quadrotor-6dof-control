@@ -1,0 +1,15 @@
+work/
+slprj/
+*.slxc
+*.mex*
+codegen/
+*.autosave
+*.asv
+
+# Reproducible raw simulation outputs; regenerate with run_all_scenarios.
+results/metrics/*_signals.mat
+
+# Local test result packages and desktop metadata.
+*.mldatx
+.DS_Store
+Thumbs.db

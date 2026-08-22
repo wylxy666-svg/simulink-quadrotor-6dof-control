@@ -1,0 +1,11 @@
+*.slx binary
+*.mat binary
+*.mldatx binary
+*.png binary
+
+*.m text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.xml text eol=lf
+*.feature text eol=lf

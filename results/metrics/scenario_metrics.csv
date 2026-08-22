@@ -1,0 +1,8 @@
+run_id,id,name_cn,requirement_profile,final_position_error_m,final_yaw_error_deg,tail_max_roll_pitch_deg,max_abs_attitude_deg,motor_saturation_fraction,boundedness_verdict,tracking_observed_verdict,tracking_required,constraint_compliance_verdict,simulation_operational_safety_verdict,required_gate_verdict
+quad6dof_20260822T050123583Z,takeoff_hover,起飞与 2 m 悬停,nominal_tracking_and_safety,0.00146132193629755,0,0,0,0,PASS,PASS,1,PASS,PASS,PASS
+quad6dof_20260822T050123583Z,position_step,三维位置转移,nominal_tracking_and_safety,0.00260447301362632,1.58404469373289e-17,1.02073425440655e-09,14.1804073087632,0,PASS,PASS,1,PASS,PASS,PASS
+quad6dof_20260822T050123583Z,yaw_step,保持位置时偏航阶跃,nominal_tracking_and_safety,0.00172018836722865,6.99722029921974e-14,9.72783689220854e-15,32.2747832034448,0.00589960669288714,PASS,PASS,1,PASS,PASS,PASS
+quad6dof_20260822T050123583Z,wind_gust,横向阵风恢复,nominal_tracking_and_safety,0.00222981255899324,0,7.16358978570411e-08,14.825090288585,0,PASS,PASS,1,PASS,PASS,PASS
+quad6dof_20260822T050123583Z,mass_plus20,质量增加 20%,robustness_safety_only,0.00307751001305512,6.99722029921974e-14,1.3294776483181e-09,32.2639169966496,0.00569962002533164,PASS,PASS,0,PASS,PASS,PASS
+quad6dof_20260822T050123583Z,inertia_plus20,惯量增加 20%,robustness_safety_only,0.00283294014306001,3.11694358783425e-13,2.30215341226811e-09,33.3672111957104,0.00669955336310913,PASS,PASS,0,PASS,PASS,PASS
+quad6dof_20260822T050123583Z,thrust_derated,最大推力降额,derated_actuator_safety_only,0.160490921785693,1.14499968532687e-13,5.04942385983525e-06,36.6738725313132,0.104159722685154,PASS,PASS,0,PASS,PASS,PASS
