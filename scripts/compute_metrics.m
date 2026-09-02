@@ -1,11 +1,11 @@
 function metrics = compute_metrics(out,scenario,quad,accept,provenance)
 %COMPUTE_METRICS 计算单个 SimulationOutput 的统一验收指标。
 
-posTs = out.yout.getElement(1).Values;
-eulTs = out.yout.getElement(3).Values;
-omegaCmdTs = out.yout.getElement(5).Values;
-omegaTs = out.yout.getElement(6).Values;
-satTs = out.yout.getElement(7).Values;
+posTs = datasetElement(out.yout,'pos_enu_m').Values;
+eulTs = datasetElement(out.yout,'euler_rad').Values;
+omegaCmdTs = datasetElement(out.yout,'omega_cmd_radps').Values;
+omegaTs = datasetElement(out.yout,'omega_radps').Values;
+satTs = datasetElement(out.yout,'motor_sat').Values;
 
 pos = squeeze(posTs.Data);
 eul = squeeze(eulTs.Data);
@@ -78,6 +78,21 @@ if all(isfinite(scenario.gust_window))
 else
     metrics.max_gust_position_deviation_m = NaN;
 end
+end
+
+function element = datasetElement(dataset,blockName)
+% 通过根输出块身份取信号，避免端口顺序变化后静默计算错误指标。
+element = [];
+for index = 1:dataset.numElements
+    candidate = dataset.get(index);
+    blockPath = candidate.BlockPath.getBlock(1);
+    if endsWith(blockPath,"/" + blockName)
+        element = candidate;
+        break;
+    end
+end
+assert(~isempty(element),'METRICS:MissingSignal', ...
+    '输出 Dataset 中缺少 %s。',blockName);
 end
 
 function text = verdict(value)

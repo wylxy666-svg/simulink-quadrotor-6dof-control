@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "executed_at_utc": "2026-09-02T07:15:09.855Z",
+  "wall_clock_time_s": 1.674374,
+  "position_time_max_error_s": 0,
+  "position_data_max_error_m": 0,
+  "euler_time_max_error_s": 0,
+  "euler_data_max_error_rad": 0,
+  "authoritative_model_sha256": "9a3fc83dba3e1eb2c185d113f84e013f165fda7a1cb9d7b35b387b599032c63e",
+  "three_d_model_sha256": "870de9e708c9d280f8cc36700b707b2aa8473e321d182fd41e404c549d0ca461",
+  "scenario_sha256": "77926d6831a8e6b5ca28f3fc914338c2ed0f0996135baaebf5b2061180654ad8",
+  "pass": true
+}

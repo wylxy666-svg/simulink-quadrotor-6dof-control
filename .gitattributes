@@ -1,11 +1,16 @@
-*.slx binary
-*.mat binary
-*.mldatx binary
-*.png binary
+* text=auto
 
+# MATLAB, documentation and project metadata remain stable across platforms.
 *.m text eol=lf
 *.md text eol=lf
 *.json text eol=lf
 *.csv text eol=lf
 *.xml text eol=lf
+*.prj text eol=lf
 *.feature text eol=lf
+*.gitignore text eol=lf
+
+# Simulink models and generated figures are binary assets.
+*.slx binary
+*.png binary
+*.mat binary

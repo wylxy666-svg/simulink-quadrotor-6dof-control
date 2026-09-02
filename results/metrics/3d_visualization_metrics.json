@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "executed_at_utc": "2026-09-02T07:18:40.828Z",
+  "backend": "UAV Toolbox Simulation 3D UAV Vehicle / Unreal Engine",
+  "scene": "US city block",
+  "control_sample_time_s": 0.001,
+  "visualization_sample_time_s": 0.050000000000000711,
+  "wall_clock_time_s": 23.202394,
+  "source_sample_count": 45001,
+  "visualization_sample_count": 901,
+  "position_adapter_max_error_m": 2.6645352591003757E-15,
+  "attitude_adapter_max_error_rad": 6.6613381477509392E-15,
+  "all_finite": true,
+  "max_abs_roll_pitch_deg": 1.8597308640737735,
+  "initial_position_norm_m": 0,
+  "maximum_altitude_m": 2.593233268539139,
+  "minimum_altitude_m": -0.1716337402544818,
+  "position_at_16s_m": [
+    2.0006711610860863,
+    -1.0003414329157847,
+    2.5544074043828817
+  ],
+  "position_error_at_16s_m": 0.054412615130334206,
+  "yaw_at_22s_deg": 60.000000298733426,
+  "yaw_error_at_22s_deg": 2.9873342555220006E-7,
+  "position_at_30s_m": [
+    0.075432555238839877,
+    -0.036531567974693729,
+    1.9567363878107948
+  ],
+  "return_error_at_30s_m": 0.094320549130124554,
+  "final_position_m": [
+    -2.0613953609633262E-10,
+    1.0025779042504816E-10,
+    -0.035294004540060993
+  ],
+  "final_landing_error_m": 0.035294004540060993,
+  "final_yaw_deg": 3.0452118959899937E-16,
+  "model_file": "models/Quadrotor6DOF_3D.slx",
+  "model_sha256": "870de9e708c9d280f8cc36700b707b2aa8473e321d182fd41e404c549d0ca461",
+  "authoritative_model_sha256": "9a3fc83dba3e1eb2c185d113f84e013f165fda7a1cb9d7b35b387b599032c63e",
+  "init_sha256": "91a11865f6b68f0c1ba04f9ccba6bce324f27a5317aeb7aad9a5b01e0c0ebbfa",
+  "visualization_init_sha256": "025975567e5ffe410665cdda3f0c090e9ff8123565134ef038b67843301ea842",
+  "scenario_sha256": "77926d6831a8e6b5ca28f3fc914338c2ed0f0996135baaebf5b2061180654ad8",
+  "runner_sha256": "6de9801599995b293f79d8a53f5e37e2898856621f52ec49c7baebfc23b4bf8e",
+  "verification_sha256": "f38f5657b6a3d24ca597bc84c8079cda607e59d2f411ff9f62726d5f0ddcb1a2",
+  "matlab_release": "2025b",
+  "matlab_version": "25.2.0.3177638 (R2025b) Update 5",
+  "platform": "PCWIN64",
+  "pass": true
+}

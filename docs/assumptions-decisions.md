@@ -21,6 +21,10 @@
 | D-002 | Confirmed | 固定步长 1 ms，控制环 2/5/10/20 ms，均含一拍延迟 | 显式体现实时执行并保持时标分离 | S3–S6 稳定性与延迟证据 |
 | D-003 | Confirmed | 推力降额工况只冻结安全/有界门，不要求标称精度 | 饱和试验的目标是验证故障下不数值发散；该口径在结果前确定 | S8 指标与回归 |
 | D-004 | Confirmed | 不创建自定义 Library；顶层保持架构化、实现放普通子系统 | 用户约束与可读性要求 | 最终结构审计 |
+| D-005 | Confirmed | 3D 层使用独立集成模型和原模型引用，不改写权威闭环 | 权威模型哈希保持基线；禁用隔离的位置/Euler 时间轴和样本差均为 0 | S10 模型哈希、结构与禁用回归 |
+| D-006 | Confirmed | Unreal 世界轴固定为 `[East,North,Up]`，姿态映射为 `[pi/2-yaw,-pitch,roll]` | 5 个静态场景、24 assessments PASS；动态同步误差接近机器精度 | S10 静态轴向/姿态断言和动态画面 |
+| D-007 | Confirmed | 3D pose 与场景统一用 0.05 s（20 Hz） | 最终指标显示 901 个可视化样本/45 s，控制源仍为 45001 个样本/45 s | S10 编译采样、同步误差与运行时间 |
+| D-008 | Confirmed | 完整 3D 演示观察窗由 40 s 延长到 45 s | 最终落点误差 0.0353 m；没有显示层地面钳位 | S10 45 s 重跑与末端高度证据 |
 
 ## 失败与学习日志
 
@@ -113,6 +117,42 @@
 - 区分性检查：PMSM 模型 Dirty=`off`，四旋翼模型唯一解析到本工程 `models/Quadrotor6DOF.slx`；关闭 PMSM 并只删除包含 `pmsm_foc_project` 的路径后，四旋翼模型解析仍唯一且完整回归证据的模型哈希不变。
 - 修正：删除本工程 `work/` 下 6 个精确识别的 PMSM 可再生缓存目标；未修改另一个工程的模型或源码。后续权威回归使用隔离 MATLAB 进程，测试期间不切换当前目录。
 - 状态：`Confirmed/Closed`，固化于 clean-start/isolated regression 和交付审计。
+
+### L-013：向量元素 Gherkin 评估在当前工具版本报错
+
+- 现象：`Pose_Adapter_3D` 五个静态场景均生成了与公式一致的数值轨迹，但同一向量端口的元素级 assessments 全部报“评估计算错误”。中文场景名还会折叠为相同下划线缓存文件名。
+- 区分性证据：同一会话、同一 `model_test` 后端运行标量 `plant.feature` 可通过；将 3D 场景名改为唯一 ASCII 标识后缓存互相覆盖消失，但向量元素 assessment 错误仍存在。
+- 结论：错误位于当前测试工具的向量元素评估路径，不是坐标适配数值错误。
+- 固化：通过 Simulink MCP 在适配子系统增加六个只读标量审计输出，顶层全部接 Terminator，不进入车辆驱动或权威闭环；Gherkin 改绑定标量端口。完整编译结果为 5 场景、24 assessments 全部 PASS。
+- 状态：`Confirmed/Closed`；向量元素工具限制仍作为环境说明保留。
+
+### L-014：3D 入口隐式依赖模型已在交互会话中加载
+
+- 现象：交互式 MATLAB 中 `run_3d_demo` 可运行，但从 `tempdir` 启动的全新 `-batch` 会话在查找 Scene Configuration 块时报“系统未加载或未指定值”。
+- 区分性证据：工程与初始化均已成功，错误精确发生在 `find_system`；交互会话此前已经打开 `Quadrotor6DOF_3D`，清洁会话没有。
+- 修正：入口在查找和覆盖场景块参数前显式 `load_system(modelName)`。
+- 状态：`Confirmed/Closed`；最终隔离日志包含 `CLEAN_3D_START_PASS`，stderr 为空。
+
+### L-015：默认 UAV 场景未暴露车辆跟随视角
+
+- 现象：尝试把 Scene Configuration 的 `vehTag` 设置为 `Quadrotor3D` 时，官方掩码拒绝该值；当前有效列表只有 `Custom` 和 `Scene Origin`。
+- 区分性证据：查询官方块全部参数确认 UAV Actor 名为 `Quadrotor3D`，但 Scene view 的 `vehTagList` 仍不包含该 Actor；相对附着参数已恢复为零。
+- 决策：不绕过官方掩码，也不伪造脚本相机。采用较近的固定自由相机 `[-4,-4,3] m`，覆盖完整短程轨迹，并用实时 Viewer 截图核查可辨认性。
+- 状态：`Confirmed/Closed for current backend`；更复杂跟随相机列为可选后续增强，不是当前同步验收缺口。
+
+### L-016：原项目健康检查暴露缺失的可再生 Plant harness 元数据
+
+- 现象：同步核心文件并注册项目后，8 项项目检查只有 `ProjectFilesExist` 失败，唯一问题文件为已登记但磁盘不存在的 `models/Quadrotor6DOF_harnessInfo.xml`。
+- 区分性证据：3D `model_check` 同时返回 healthy；标准参数未初始化时 Plant 与 Pose 两个 harness 均在创建阶段中止，说明共同前置状态而非两个模型结构同时损坏。运行 `init_quadrotor.m` 与 `init_3d_visualization.m` 后，Plant 2/2 场景、4/4 assessments 及 Pose 5/5 场景、24/24 assessments 全部通过，并重新生成 harness 元数据；随后项目 8/8 检查通过。
+- 结论与固化：持久 `model_test` 的清洁调用必须先显式初始化参数；不删除有效项目登记，也不把缓存当权威资产。
+- 状态：`Confirmed/Closed`。
+
+### L-017：清洁启动外壳引号错误不属于模型失败
+
+- 现象：同步后的第一次外部 `-batch` 调用在进入 MATLAB 脚本前失败，stderr 显示命令被拼成 `run(''path'')`。
+- 区分性证据：修正为单层 `run('path')` 后，同一原工程、同一脚本和同一门限完成 45 s 3D 仿真，输出 `CLEAN_3D_START_PASS`，stderr 为 0 bytes。
+- 结论与固化：启动外壳语法错误与模型/3D 后端分开归因；只以实际进入脚本后的清洁运行作为验收证据。
+- 状态：`Confirmed/Closed`。
 
 ## 未关闭风险
 

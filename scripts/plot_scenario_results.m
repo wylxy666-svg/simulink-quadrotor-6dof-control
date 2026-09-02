@@ -1,14 +1,14 @@
 function plot_scenario_results(out,scenario,projectRoot,quad)
 %PLOT_SCENARIO_RESULTS 生成带中文标题、图例、单位与工况说明的结果图。
 
-posTs = out.yout.getElement(1).Values;
-eulTs = out.yout.getElement(3).Values;
-omegaCmdTs = out.yout.getElement(5).Values;
-omegaTs = out.yout.getElement(6).Values;
-satTs = out.yout.getElement(7).Values;
-posCmdTs = out.yout.getElement(8).Values;
-yawCmdTs = out.yout.getElement(9).Values;
-windTs = out.yout.getElement(10).Values;
+posTs = datasetElement(out.yout,'pos_enu_m').Values;
+eulTs = datasetElement(out.yout,'euler_rad').Values;
+omegaCmdTs = datasetElement(out.yout,'omega_cmd_radps').Values;
+omegaTs = datasetElement(out.yout,'omega_radps').Values;
+satTs = datasetElement(out.yout,'motor_sat').Values;
+posCmdTs = datasetElement(out.yout,'pos_cmd_enu_m').Values;
+yawCmdTs = datasetElement(out.yout,'yaw_cmd_rad').Values;
+windTs = datasetElement(out.yout,'wind_force_enu_N').Values;
 
 pos = squeeze(posTs.Data); posCmd = squeeze(posCmdTs.Data);
 eul = squeeze(eulTs.Data); yawCmd = squeeze(yawCmdTs.Data);
@@ -46,4 +46,19 @@ sgtitle(sprintf('工况：%s｜%s',scenario.name_cn,scenario.description),'Inter
 file = fullfile(projectRoot,'results','figures',scenario.id + ".png");
 exportgraphics(fig,file,'Resolution',160);
 close(fig);
+end
+
+function element = datasetElement(dataset,blockName)
+% 通过根输出块身份取信号，避免模型增加输出后图表静默错位。
+element = [];
+for index = 1:dataset.numElements
+    candidate = dataset.get(index);
+    blockPath = candidate.BlockPath.getBlock(1);
+    if endsWith(blockPath,"/" + blockName)
+        element = candidate;
+        break;
+    end
+end
+assert(~isempty(element),'PLOT:MissingSignal', ...
+    '输出 Dataset 中缺少 %s。',blockName);
 end

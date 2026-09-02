@@ -14,11 +14,14 @@ wanted = ["MATLAB","Simulink","Aerospace Blockset"];
 keep = ismember(string({installed.Name}),wanted);
 
 provenance = struct;
-provenance.schema_version = '1.0';
+provenance.schema_version = '1.1';
 provenance.run_id = char("quad6dof_" + runStamp);
 provenance.executed_at_utc = char(string(executedAt));
 provenance.runner = runner;
-provenance.project_root = projectRoot;
+% 发布证据不得写入开发者用户名或机器绝对路径。模型和脚本身份由
+% 仓库相对路径与 SHA-256 共同确定；projectRoot 仅用于本次文件访问。
+provenance.project_root = '.';
+provenance.project_root_policy = 'repository-relative';
 provenance.model_file = 'models/Quadrotor6DOF.slx';
 provenance.model_sha256 = file_sha256(fullfile(projectRoot,provenance.model_file));
 provenance.initialization_file = 'scripts/init_quadrotor.m';

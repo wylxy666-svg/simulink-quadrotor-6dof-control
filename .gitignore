@@ -4,12 +4,10 @@ slprj/
 *.mex*
 codegen/
 *.autosave
-*.asv
+*~mdl.slmx
+*harnessInfo.xml
 
-# Reproducible raw simulation outputs; regenerate with run_all_scenarios.
+# 可由回归重新生成的大体积时序与本机运行日志
 results/metrics/*_signals.mat
-
-# Local test result packages and desktop metadata.
-*.mldatx
-.DS_Store
-Thumbs.db
+results/reports/*.stdout.log
+results/reports/*.stderr.log

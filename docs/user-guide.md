@@ -20,6 +20,8 @@ Scenario_Command
 
 Plant/电机固定基步长 1 ms；角速度、姿态、高度、水平位置环分别为 2、5、10、20 ms，每个控制环均含一拍执行延迟。求解器为固定步长 `ode4`。控制器包含水平位置 PD、高度 PID 中受限的离散 I 支路、姿态 P、角速度 P、倾角/速率/力矩/总推力限制；电机为 30 ms 一阶动态。
 
+独立可视化模型 `models/Quadrotor6DOF_3D.slx` 通过 Model Reference 调用权威模型，只从其输出分支读取位置和姿态。唯一 `Pose_Adapter_3D` 将 ENU/NED、FRD/FLU 和 Euler 顺序显式适配后，以 20 Hz 驱动官方 UAV/Unreal 块；3D 层没有闭环反馈。
+
 ## 3. 运行方法
 
 先执行根目录 README 的干净会话快速入口。常用命令：
@@ -29,9 +31,14 @@ Plant/电机固定基步长 1 ms；角速度、姿态、高度、水平位置环
 metrics = run_all_scenarios();          % 七工况、图、指标和报告
 run_system_regression();                % 七工况并执行断言
 run(fullfile(projectRoot,'tests','verify_clean_start.m'));
+run_3d_demo();                          % 45 s 实时 3D 综合演示
+verify_3d_integration();                % 3D 同步和动态回归
+verify_3d_disabled_isolation();         % 3D 禁用隔离回归
 ```
 
 Plant Gherkin 由支持 Simulink MCP `model_test` 的环境执行 `tests/plant.feature`。没有 Simulink Test 时，将该组件测试标为 `NOT APPLICABLE`，但仍可运行系统回归。
+
+3D 功能另需 UAV Toolbox、Simulink 3D Animation 和 Windows DirectX Runtime。3D 综合演示把起飞、悬停、平移、60 deg 偏航、返回和降落串联起来；它是额外的可视化验收，不替代七工况。完整说明见 `docs/3d-visualization.md`。
 
 ## 4. 参数修改
 
@@ -41,7 +48,7 @@ Plant Gherkin 由支持 Simulink MCP `model_test` 的环境执行 `tests/plant.f
 
 ## 5. 工况与结论解释
 
-七个工况定义在 `scripts/build_scenarios.m`。机器指标位于 `results/metrics/scenario_metrics.json` 和 `.csv`；每个 `*_signals.mat` 保存原始 Dataset、场景、指标和同一次运行的来源信息。图位于 `results/figures/`，含中文标题、图例、单位和工况说明。
+七个工况定义在 `scripts/build_scenarios.m`。机器指标摘要位于 `results/metrics/scenario_metrics.json` 和 `.csv`；每次本地回归还会生成 `*_signals.mat` 原始 Dataset，但大体积时序默认不提交 Git，可随时由回归重建。图位于 `results/figures/`，含中文标题、图例、单位和工况说明。
 
 结论分为四个维度：
 
@@ -59,11 +66,13 @@ Plant Gherkin 由支持 Simulink MCP `model_test` 的环境执行 `tests/plant.f
 ## 7. 排错
 
 - 找不到模型或变量：确认已打开 `Quadrotor6DOF.prj`，并按 README 运行初始化；不要依赖旧 base workspace。
-- referenced model 未解析：本工程没有 Model Reference；若出现该错误，多半是路径或缓存污染，关闭模型并运行 `tests/verify_clean_start.m`。
+- referenced model 未解析：权威模型本身没有 Model Reference；只有 `Quadrotor6DOF_3D` 引用权威模型。确认已打开工程且 `models/` 在工程路径中，再运行对应 clean-start 测试。
 - 缺少产品：批处理需要 Aerospace Blockset；Plant Gherkin 还需要 Simulink Test。
 - 求解器或采样错误：确认固定步长 0.001 s、`ode4`，且控制周期仍为其整数倍。
 - 图或报告与 JSON 不一致：视为陈旧产物，重新运行 `run_system_regression()`；只引用同一 run ID 的证据。
 - harness mixed sample time：执行器子系统的组件 harness 受当前工具限制，使用系统级断言覆盖，详见 `tests/README.md`。
+- 3D Viewer 不启动：确认 UAV Toolbox、Simulink 3D Animation 和 DirectX Runtime 可用；首次安装 `.NET Framework 3.5` 或 DirectX 后应重启 Windows。
+- 3D 窗口打开但飞行器方向异常：先运行 `pose_adapter_3d.feature`，不得在入口脚本中追加第二套坐标翻转。
 
 ## 8. 已知限制与硬件验证
 

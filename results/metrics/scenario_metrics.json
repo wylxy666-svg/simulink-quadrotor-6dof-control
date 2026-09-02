@@ -1,10 +1,11 @@
 {
   "provenance": {
-    "schema_version": "1.0",
-    "run_id": "quad6dof_20260822T050123583Z",
-    "executed_at_utc": "2026-08-22T05:01:23.579Z",
+    "schema_version": "1.1",
+    "run_id": "quad6dof_20260902T071345921Z",
+    "executed_at_utc": "2026-09-02T07:13:45.918Z",
     "runner": "scripts/run_all_scenarios.m",
-    "project_root": "C:\\Users\\zjs\\Desktop\\AI赚钱\\codex_simulink\\四旋翼无人机控制",
+    "project_root": ".",
+    "project_root_policy": "repository-relative",
     "model_file": "models/Quadrotor6DOF.slx",
     "model_sha256": "9a3fc83dba3e1eb2c185d113f84e013f165fda7a1cb9d7b35b387b599032c63e",
     "initialization_file": "scripts/init_quadrotor.m",
@@ -12,7 +13,7 @@
     "scenario_definition_file": "scripts/build_scenarios.m",
     "scenario_definition_sha256": "5014a9cdca0562c68cecfccf4db631cfd95321a15513ce4a0d0ef15432ddfe89",
     "metric_algorithm_file": "scripts/compute_metrics.m",
-    "metric_algorithm_sha256": "278a7202c641e70ef8e070463c04096e757149826fed203b9b21cf132952843a",
+    "metric_algorithm_sha256": "ece9688ec713b9473d38ce74b35516bbe43a7ec4b61b0f94b96aeece851f6a2d",
     "matlab_release": "2025b",
     "matlab_version": "25.2.0.3177638 (R2025b) Update 5",
     "platform": "PCWIN64",
@@ -86,7 +87,7 @@
     {
       "id": "takeoff_hover",
       "name_cn": "起飞与 2 m 悬停",
-      "run_id": "quad6dof_20260822T050123583Z",
+      "run_id": "quad6dof_20260902T071345921Z",
       "raw_result_file": "results/metrics/takeoff_hover_signals.mat",
       "requirement_profile": "nominal_tracking_and_safety",
       "final_position_m": [
@@ -134,7 +135,7 @@
     {
       "id": "position_step",
       "name_cn": "三维位置转移",
-      "run_id": "quad6dof_20260822T050123583Z",
+      "run_id": "quad6dof_20260902T071345921Z",
       "raw_result_file": "results/metrics/position_step_signals.mat",
       "requirement_profile": "nominal_tracking_and_safety",
       "final_position_m": [
@@ -182,7 +183,7 @@
     {
       "id": "yaw_step",
       "name_cn": "保持位置时偏航阶跃",
-      "run_id": "quad6dof_20260822T050123583Z",
+      "run_id": "quad6dof_20260902T071345921Z",
       "raw_result_file": "results/metrics/yaw_step_signals.mat",
       "requirement_profile": "nominal_tracking_and_safety",
       "final_position_m": [
@@ -230,7 +231,7 @@
     {
       "id": "wind_gust",
       "name_cn": "横向阵风恢复",
-      "run_id": "quad6dof_20260822T050123583Z",
+      "run_id": "quad6dof_20260902T071345921Z",
       "raw_result_file": "results/metrics/wind_gust_signals.mat",
       "requirement_profile": "nominal_tracking_and_safety",
       "final_position_m": [
@@ -278,7 +279,7 @@
     {
       "id": "mass_plus20",
       "name_cn": "质量增加 20%",
-      "run_id": "quad6dof_20260822T050123583Z",
+      "run_id": "quad6dof_20260902T071345921Z",
       "raw_result_file": "results/metrics/mass_plus20_signals.mat",
       "requirement_profile": "robustness_safety_only",
       "final_position_m": [
@@ -326,7 +327,7 @@
     {
       "id": "inertia_plus20",
       "name_cn": "惯量增加 20%",
-      "run_id": "quad6dof_20260822T050123583Z",
+      "run_id": "quad6dof_20260902T071345921Z",
       "raw_result_file": "results/metrics/inertia_plus20_signals.mat",
       "requirement_profile": "robustness_safety_only",
       "final_position_m": [
@@ -374,7 +375,7 @@
     {
       "id": "thrust_derated",
       "name_cn": "最大推力降额",
-      "run_id": "quad6dof_20260822T050123583Z",
+      "run_id": "quad6dof_20260902T071345921Z",
       "raw_result_file": "results/metrics/thrust_derated_signals.mat",
       "requirement_profile": "derated_actuator_safety_only",
       "final_position_m": [
